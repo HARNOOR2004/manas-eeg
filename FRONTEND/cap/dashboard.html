@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MANAS Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f9faff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* General full-width section style */
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 50px;
+      gap: 50px;
+    }
+
+    /* Alternating backgrounds */
+    section:nth-child(odd) {
+      background-color: white;
+    }
+    section:nth-child(even) {
+      background-color: #f0f4ff;
+    }
+
+    /* Image & text halves */
+    .half {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    img {
+  max-width: 80%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+    h1 {
+      font-size: 2.5rem;
+      color: #004aad;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 500px;
+    }
+
+    /* Button style consistent with previous pages */
+    .btn {
+      background-color: #004aad;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #003b8e;
+    }
+
+    /* Animation base */
+    .fade-left, .fade-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-right {
+      transform: translateX(-50px);
+    }
+    .show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music Therapy -->
+  <section>
+    <div class="half fade-left">
+      <h1>Music Therapy</h1>
+      <p>Relax and heal with curated Spotify playlists designed for your mood and mental wellness.</p>
+      <button class="btn">Start Listening</button>
+    </div>
+    <div class="half fade-right">
+      <img src="music.png" alt="Music Therapy">
+    </div>
+  </section>
+
+  <!-- Medication Tracker -->
+  <section>
+    <div class="half fade-right">
+      <img src="medication.png" alt="Medication Tracker">
+    </div>
+    <div class="half fade-left">
+      <h1>Medication Tracker</h1>
+      <p>Keep track of your prescriptions, set reminders, and never miss a dose.</p>
+      <a href="medicine.html" class="btn">Track Now</a>
+    </div>
+  </section>
+
+  <!-- Mood Analysis -->
+  <section>
+    <div class="half fade-left">
+      <h1>Mood Analysis</h1>
+      <p>Analyze your daily emotions and view trends over time with interactive graphs.</p>
+      <a href="mood.html" class="btn">View Analysis</a>
+    </div>
+    <div class="half fade-right">
+      <img src="mood.jpg" alt="Mood Analysis">
+    </div>
+  </section>
+
+  <!-- Brainwave Assessment -->
+  <section>
+    <div class="half fade-right">
+      <img src="https://via.placeholder.com/400x300?text=Brainwave+Assessment" alt="Brainwave Assessment">
+    </div>
+    <div class="half fade-left">
+      <h1>Brainwave Assessment</h1>
+      <p>Get real-time insights on your cognitive health using EEG-based analysis.</p>
+      <button class="btn">Start Assessment</button>
+    </div>
+  </section>
+
+  <script>
+    const faders = document.querySelectorAll('.fade-left, .fade-right');
+
+    const appearOptions = {
+      threshold: 0.3
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>

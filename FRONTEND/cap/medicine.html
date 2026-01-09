@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Tracker - MANAS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f8fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #005f99;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #005f99;
+      margin-bottom: 20px;
+    }
+
+    .medicine-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .medicine-form input, .medicine-form select {
+      flex: 1 1 30%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .btn {
+      background: #005f99;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #004477;
+    }
+
+    .medicine-list {
+      margin-top: 20px;
+    }
+
+    .medicine-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f6fc;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .medicine-item:hover {
+      transform: scale(1.02);
+    }
+
+    .medicine-actions button {
+      margin-left: 10px;
+    }
+
+    .status {
+      font-weight: bold;
+      color: #005f99;
+    }
+  </style>
+</head>
+<body>
+  <header>💊 Medicine Tracker</header>
+  <div class="container">
+    <h2>Add Your Medicine</h2>
+    <form id="medicineForm" class="medicine-form">
+      <input type="text" id="medicineName" placeholder="Medicine Name" required>
+      <input type="text" id="dosage" placeholder="Dosage (e.g., 1 tablet)" required>
+      <select id="timeOfDay" required>
+        <option value="">Time of Day</option>
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+      </select>
+      <button type="submit" class="btn">Add Medicine</button>
+    </form>
+
+    <h2>Today's Medicines</h2>
+    <div id="medicineList" class="medicine-list">
+      <!-- Medicines will appear here dynamically -->
+    </div>
+  </div>
+
+  <script>
+    const medicineForm = document.getElementById("medicineForm");
+    const medicineList = document.getElementById("medicineList");
+    let medicines = [];
+
+    medicineForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("medicineName").value;
+      const dosage = document.getElementById("dosage").value;
+      const time = document.getElementById("timeOfDay").value;
+
+      const medicine = { name, dosage, time, status: "Pending" };
+      medicines.push(medicine);
+      renderMedicines();
+
+      medicineForm.reset();
+    });
+
+    function renderMedicines() {
+      medicineList.innerHTML = "";
+      medicines.forEach((med, index) => {
+        const div = document.createElement("div");
+        div.classList.add("medicine-item");
+
+        div.innerHTML = `
+          <div>
+            <strong>${med.name}</strong> - ${med.dosage} (${med.time})  
+            <span class="status">[${med.status}]</span>
+          </div>
+          <div class="medicine-actions">
+            <button class="btn" onclick="markTaken(${index})">✅ Taken</button>
+            <button class="btn" onclick="remindLater(${index})">⏰ Remind Later</button>
+          </div>
+        `;
+
+        medicineList.appendChild(div);
+      });
+    }
+
+    function markTaken(index) {
+      medicines[index].status = "Taken";
+      renderMedicines();
+    }
+
+    function remindLater(index) {
+      medicines[index].status = "Remind Later";
+      renderMedicines();
+    }
+  </script>
+</body>
+</html>

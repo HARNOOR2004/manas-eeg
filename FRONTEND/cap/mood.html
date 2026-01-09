@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Analysis</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8faff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 1.2rem;
+      width: 100%;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      width: 90%;
+      background: white;
+      padding: 2rem;
+      margin: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 1rem;
+      color: #2563eb;
+    }
+    .question {
+      margin: 1.5rem 0;
+    }
+    select, button {
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #1e4fcc;
+    }
+    .recommendation-box {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 10px;
+      background: #f0f4ff;
+      border-left: 5px solid #2563eb;
+    }
+    .recommendation-box h3 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    canvas {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>Mood Analysis Dashboard</header>
+
+  <div class="container">
+    <h2>How are you feeling today?</h2>
+    <div class="question">
+      <label for="mood">Select your mood:</label><br>
+      <select id="mood">
+        <option value="">-- Choose Mood --</option>
+        <option value="happy">😊 Happy</option>
+        <option value="sad">😔 Sad</option>
+        <option value="stressed">😖 Stressed</option>
+        <option value="angry">😡 Angry</option>
+        <option value="relaxed">😌 Relaxed</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>Did you drink enough water today?</label><br>
+      <select id="water">
+        <option value="">-- Select --</option>
+        <option value="yes">💧 Yes</option>
+        <option value="no">🚱 No</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>Did you take your medicine?</label><br>
+      <select id="medicine">
+        <option value="">-- Select --</option>
+        <option value="yes">💊 Yes</option>
+        <option value="no">❌ No</option>
+      </select>
+    </div>
+
+    <button onclick="analyzeMood()">Analyze Mood</button>
+
+    <div id="recommendation" class="recommendation-box" style="display:none;">
+      <h3>Personalized Recommendations</h3>
+      <p id="rec-text"></p>
+    </div>
+
+    <canvas id="moodChart" width="400" height="200"></canvas>
+  </div>
+
+  <script>
+    let moodHistory = [];
+
+    function analyzeMood() {
+      const mood = document.getElementById("mood").value;
+      const water = document.getElementById("water").value;
+      const medicine = document.getElementById("medicine").value;
+      const recBox = document.getElementById("recommendation");
+      const recText = document.getElementById("rec-text");
+
+      if (!mood) {
+        alert("Please select your mood!");
+        return;
+      }
+
+      // Save to history
+      moodHistory.push(mood);
+
+      // Recommendations
+      let recommendations = "";
+      if (mood === "happy") {
+        recommendations += "🎶 Keep up the good mood! Listen to your favorite playlist.<br>";
+      } else if (mood === "sad") {
+        recommendations += "💙 Try some relaxation or uplifting music. Talk to a close friend.<br>";
+      } else if (mood === "stressed") {
+        recommendations += "🧘 Do some deep breathing. A short walk could help.<br>";
+      } else if (mood === "angry") {
+        recommendations += "😤 Try journaling or a physical activity to release tension.<br>";
+      } else if (mood === "relaxed") {
+        recommendations += "☕ Enjoy this calm. Maybe read a book or meditate.<br>";
+      }
+
+      // Add based on water/medicine
+      if (water === "no") {
+        recommendations += "💧 Remember to drink a glass of water.<br>";
+      }
+      if (medicine === "no") {
+        recommendations += "💊 Don’t forget your medicine.<br>";
+      }
+
+      recText.innerHTML = recommendations;
+      recBox.style.display = "block";
+
+      updateChart();
+    }
+
+    function updateChart() {
+      const ctx = document.getElementById('moodChart').getContext('2d');
+      if (window.moodChartInstance) {
+        window.moodChartInstance.destroy();
+      }
+
+      const moodCounts = moodHistory.reduce((acc, mood) => {
+        acc[mood] = (acc[mood] || 0) + 1;
+        return acc;
+      }, {});
+
+      window.moodChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(moodCounts),
+          datasets: [{
+            label: 'Mood Frequency',
+            data: Object.values(moodCounts),
+            backgroundColor: '#2563eb'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

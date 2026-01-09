@@ -1,0 +1,38 @@
+body {
+    background-color: #f0f5ff;
+}
+
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-img {
+    max-width: 90%;
+}
+
+.btn-primary {
+    background-color: #6c63ff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #5848d3;
+}
+
+.btn-outline-primary {
+    border-color: #6c63ff;
+    color: #6c63ff;
+}
+
+.btn-outline-primary:hover {
+    background-color: #6c63ff;
+    color: white;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border: none;
+}
